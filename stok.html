@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RICO STORE</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#0b0618;
+    color:white;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    padding:40px;
+}
+
+.card{
+    background:linear-gradient(180deg,#20133d,#120a24);
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(255,215,0,0.2);
+}
+
+.card img{
+    width:150px;
+    max-width:100%;
+    margin:20px auto;
+    display:block;
+}
+
+.card p{
+    font-size:14px;
+    color:#ccc;
+    margin:15px 0;
+}
+
+.price{
+    font-size:28px;
+    color:#ffd700;
+}
+
+.old{
+    font-size:14px;
+    color:#777;
+    text-decoration:line-through;
+}
+
+/* QTY */
+.qty-box{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    margin:15px 0;
+}
+
+.qty-box button{
+    width:36px;
+    height:36px;
+    border:none;
+    border-radius:50%;
+    font-size:20px;
+    cursor:pointer;
+    background:#8A2BE2;
+    color:white;
+    transition:0.2s;
+}
+
+.qty-box button:hover{
+    transform:scale(1.15);
+    background:#a855f7;
+}
+
+.qty-box span{
+    font-size:18px;
+    min-width:30px;
+    text-align:center;
+}
+
+.total{
+    font-size:15px;
+    color:#ffd700;
+    margin-bottom:10px;
+}
+
+/* BUTTON */
+.btn{
+    display:inline-block;
+    margin-top:10px;
+    padding:12px 28px;
+    background:#5865F2;
+    color:white;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.btn:hover{
+    background:#4752c4;
+}
+
+.btn.disabled{
+    background:#555;
+    cursor:not-allowed;
+    pointer-events:none;
+}
+
+/* HP */
+@media(max-width:768px){
+    .container{
+        grid-template-columns:1fr;
+    }
+    .card img{
+        width:130px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- CARD 1 -->
+<div class="card">
+    <img src="img1.png">
+    <p>ell maja</p>
+
+    <div class="price" data-price="8000">Rp 8.000</div>
+    <div class="old">Rp 10.000</div>
+
+    <div class="qty-box">
+        <button onclick="ubahQty(this,-1)">−</button>
+        <span>1</span>
+        <button onclick="ubahQty(this,1)">+</button>
+    </div>
+
+    <div class="total">Total: Rp 8.000</div>
+
+    <a class="btn" href="https://discord.gg/C8aUpnrk" target="_blank">
+        Pesan Sekarang
+    </a>
+</div>
+
+<!-- CARD 2 -->
+<div class="card">
+    <img src="img2.png">
+    <p>enchant evolved</p>
+
+    <div class="price" data-price="500">Rp 500</div>
+    <div class="old">Rp 800</div>
+
+    <div class="qty-box">
+        <button onclick="ubahQty(this,-1)">−</button>
+        <span>1</span>
+        <button onclick="ubahQty(this,1)">+</button>
+    </div>
+
+    <div class="total">Total: Rp 500</div>
+
+    <a class="btn" href="https://discord.gg/C8aUpnrk" target="_blank">
+        Pesan Sekarang
+    </a>
+</div>
+
+<!-- CARD 3 -->
+<div class="card">
+    <img src="img3.png">
+    <p>enchant biasa</p>
+
+    <div class="price" data-price="100">Rp 100</div>
+    <div class="old">Rp 200</div>
+
+    <div class="qty-box">
+        <button onclick="ubahQty(this,-1)">−</button>
+        <span>1</span>
+        <button onclick="ubahQty(this,1)">+</button>
+    </div>
+
+    <div class="total">Total: Rp 100</div>
+
+    <a class="btn" href="https://discord.gg/C8aUpnrk" target="_blank">
+        Pesan Sekarang
+    </a>
+</div>
+
+<!-- SOLD -->
+<div class="card">
+    <img src="img4.png">
+    <p>koin</p>
+    <div class="price">Rp 3.000</div>
+    <div class="old">Rp 5.000</div>
+    <a class="btn disabled">SOLD</a>
+</div>
+
+<!-- CARD 5 -->
+<div class="card">
+    <img src="img5.png">
+    <p>secret tumbal</p>
+
+    <div class="price" data-price="1500">Rp 1.500</div>
+    <div class="old">Rp 2.500</div>
+
+    <div class="qty-box">
+        <button onclick="ubahQty(this,-1)">−</button>
+        <span>1</span>
+        <button onclick="ubahQty(this,1)">+</button>
+    </div>
+
+    <div class="total">Total: Rp 1.500</div>
+
+    <a class="btn" href="https://discord.gg/C8aUpnrk" target="_blank">
+        Pesan Sekarang
+    </a>
+</div>
+
+<!-- COMING SOON -->
+<div class="card">
+    <img src="img6.png">
+    <p>Paket paling lengkap</p>
+    <div class="price">Rp 20.000</div>
+    <div class="old">Rp 30.000</div>
+    <a class="btn disabled">COMING SOON</a>
+</div>
+
+</div>
+
+<script>
+function ubahQty(btn, nilai){
+    let card = btn.closest('.card');
+    let qtySpan = card.querySelector('.qty-box span');
+    let hargaEl = card.querySelector('.price');
+    let totalEl = card.querySelector('.total');
+
+    let harga = parseInt(hargaEl.dataset.price);
+    let qty = parseInt(qtySpan.innerText);
+
+    qty += nilai;
+    if(qty < 1) qty = 1;
+    if(qty > 10) qty = 10; // MAX BELI 10
+
+    qtySpan.innerText = qty;
+    totalEl.innerText = "Total: Rp " + (harga * qty).toLocaleString('id-ID');
+}
+</script>
+
+
+</body>
+</html>
